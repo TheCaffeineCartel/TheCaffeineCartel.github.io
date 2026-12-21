@@ -11,22 +11,24 @@
 <meta property="og:url" content="https://thecaffeinecartel.co.za/ready-or-not.html">
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:ital,wght@0,400;0,600;0,700;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="cartel.css">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --espresso: #1A0F0A;
-    --dark-roast: #2E1A0E;
-    --medium-roast: #7A6A5A;
-    --caramel: #C4863A;
+    --espresso: #111111;
+    --dark-roast: #1C1A19;
+    --medium-roast: #8C8279;
+    --caramel: #E74732;
     --cream: #F5E6D0;
     --steam: rgba(245,230,208,0.85);
   }
   body {
     background-color: var(--espresso);
     color: var(--cream);
-    font-family: 'Lora', Georgia, serif;
+    font-family: 'Inter', Arial, sans-serif;
     font-size: 17px;
     line-height: 1.8;
     min-height: 100vh;
@@ -56,16 +58,16 @@
     display: block;
   }
   .post-headline {
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: Anton, Impact, sans-serif;
     font-size: clamp(2.5rem, 7vw, 5rem);
-    font-weight: 700;
+    font-weight: 400; text-transform: uppercase; letter-spacing: 0.01em;
     color: var(--cream);
     line-height: 1.05;
     letter-spacing: -0.02em;
     margin-bottom: 1rem;
   }
   .post-subheadline {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Inter', Arial, sans-serif;
     font-style: italic;
     font-size: 1.2rem;
     color: var(--caramel);
@@ -115,7 +117,7 @@
     font-weight: 600;
   }
   .section-heading {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Inter', Arial, sans-serif;
     font-size: 1.6rem;
     color: var(--cream);
     margin: 2.5rem 0 1rem;
@@ -125,7 +127,7 @@
     border-left: 2px solid var(--caramel);
     margin: 2.5rem 0;
     padding: 0.5rem 0 0.5rem 1.75rem;
-    font-family: 'Playfair Display', serif;
+    font-family: 'Inter', Arial, sans-serif;
     font-style: italic;
     font-size: 1.35rem;
     color: var(--cream);
@@ -151,7 +153,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: 'Playfair Display', serif;
+    font-family: 'Inter', Arial, sans-serif;
     font-size: 1.1rem;
     color: var(--caramel);
     font-style: italic;
@@ -209,12 +211,14 @@
 </head>
 <body>
   <nav class="cc-nav">
-  <a class="nav-brand" href="/">
-    <span class="nav-brand-the">The</span>
-    <span class="nav-brand-name">Caffeine Cartel</span>
+  <a class="nav-brand" href="/" aria-label="The Caffeine Cartel, home">
+    <img src="brand/bean-cream.svg" alt="">
+    <span><span class="nav-brand-the">THE</span><span class="nav-brand-name">Caffeine Cartel</span></span>
   </a>
   <ul class="nav-links">
     <li><a href="/">Home</a></li>
+    <li><a href="/#files">The Files</a></li>
+    <li><a href="https://www.instagram.com/thecaffeinecartel.za/" target="_blank" rel="noopener">Instagram</a></li>
     <li><a href="https://www.facebook.com/profile.php?id=61576680840491" target="_blank" rel="noopener" class="nav-fb">Facebook</a></li>
   </ul>
 </nav>
@@ -227,8 +231,8 @@
     <div class="post-meta">The Caffeine Cartel · April 2026</div>
     <div class="hero-divider">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <ellipse cx="12" cy="12" rx="9" ry="6" transform="rotate(-30 12 12)" stroke="#C4863A" stroke-width="1.5"/>
-        <path d="M6 9 Q12 12 18 15" stroke="#C4863A" stroke-width="1" stroke-linecap="round"/>
+        <ellipse cx="12" cy="12" rx="9" ry="6" transform="rotate(-30 12 12)" stroke="#E74732" stroke-width="1.5"/>
+        <path d="M6 9 Q12 12 18 15" stroke="#E74732" stroke-width="1" stroke-linecap="round"/>
       </svg>
     </div>
   </div>
@@ -294,15 +298,16 @@
 
 <footer class="cc-footer">
   <div class="footer-inner">
-    <a class="footer-brand" href="/">
-      <span class="footer-brand-the">The</span>
-      <span class="footer-brand-name">Caffeine Cartel</span>
-    </a>
-    <a href="https://www.facebook.com/profile.php?id=61576680840491" target="_blank" rel="noopener" class="footer-fb">Find us on Facebook →</a>
+    <a class="footer-brand" href="/" aria-label="The Caffeine Cartel, home"><img src="brand/wordmark-cream.svg" alt="The Caffeine Cartel. Bean there, done that."></a>
+    <div class="footer-links">
+      <a href="https://www.instagram.com/thecaffeinecartel.za/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/profile.php?id=61576680840491" target="_blank" rel="noopener">Facebook</a>
+      <a href="mailto:admin@thecaffeinecartel.co.za">Report a crime</a>
+    </div>
   </div>
   <div class="footer-bottom">
-    <span>© 2026 The Caffeine Cartel · All rights reserved</span>
-    <span>Bean there, done that. · Kempton Park · South Africa</span>
+    <span>© 2026 The Caffeine Cartel · Illegally good<span class="r">*</span></span>
+    <span><span class="r">*</span>It’s legal. We checked. · Bean there, done that. · South Africa</span>
   </div>
 </footer>
 </body>

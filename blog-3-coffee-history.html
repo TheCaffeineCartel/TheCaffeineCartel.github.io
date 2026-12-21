@@ -11,16 +11,18 @@
 <meta property="og:url" content="https://thecaffeinecartel.co.za/blog-3-coffee-history.html">
 <meta property="og:type" content="article">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:ital,wght@0,400;0,600;0,700;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="cartel.css">
   <style>
     :root {
-    --espresso: #1A0F0A;
-    --dark-roast: #2E1A0E;
-    --mid-roast: #4A2C1A;
-    --gold: #C4863A;
+    --espresso: #111111;
+    --dark-roast: #1C1A19;
+    --mid-roast: #2A2522;
+    --gold: #E74732;
     --crema: #F5E6D0;
-    --muted: #7A6A5A;
+    --muted: #8C8279;
     --text: rgba(245,230,208,0.88);
   }
 
@@ -29,7 +31,7 @@
     body {
       background: var(--espresso);
       color: var(--text);
-      font-family: 'Lora', Georgia, serif;
+      font-family: 'Inter', Arial, sans-serif;
       line-height: 1.8;
     }
 
@@ -83,9 +85,9 @@
       display: block;
     }
     .hero h1 {
-      font-family: 'Playfair Display', serif;
+      font-family: Anton, Impact, sans-serif;
       font-size: clamp(2.2rem, 5vw, 3.8rem);
-      font-weight: 900;
+      font-weight: 400; text-transform: uppercase; letter-spacing: 0.01em;
       line-height: 1.1;
       color: var(--crema);
       margin-bottom: 1rem;
@@ -124,9 +126,9 @@
     }
 
     h2 {
-      font-family: 'Playfair Display', serif;
+      font-family: Anton, Impact, sans-serif;
       font-size: 1.7rem;
-      font-weight: 700;
+      font-weight: 400; text-transform: uppercase; letter-spacing: 0.01em;
       color: var(--crema);
       margin-bottom: 1.2rem;
       line-height: 1.25;
@@ -211,12 +213,14 @@
 <body>
 
   <nav class="cc-nav">
-  <a class="nav-brand" href="/">
-    <span class="nav-brand-the">The</span>
-    <span class="nav-brand-name">Caffeine Cartel</span>
+  <a class="nav-brand" href="/" aria-label="The Caffeine Cartel, home">
+    <img src="brand/bean-cream.svg" alt="">
+    <span><span class="nav-brand-the">THE</span><span class="nav-brand-name">Caffeine Cartel</span></span>
   </a>
   <ul class="nav-links">
     <li><a href="/">Home</a></li>
+    <li><a href="/#files">The Files</a></li>
+    <li><a href="https://www.instagram.com/thecaffeinecartel.za/" target="_blank" rel="noopener">Instagram</a></li>
     <li><a href="https://www.facebook.com/profile.php?id=61576680840491" target="_blank" rel="noopener" class="nav-fb">Facebook</a></li>
   </ul>
 </nav>
@@ -333,15 +337,16 @@
 
 <footer class="cc-footer">
   <div class="footer-inner">
-    <a class="footer-brand" href="/">
-      <span class="footer-brand-the">The</span>
-      <span class="footer-brand-name">Caffeine Cartel</span>
-    </a>
-    <a href="https://www.facebook.com/profile.php?id=61576680840491" target="_blank" rel="noopener" class="footer-fb">Find us on Facebook →</a>
+    <a class="footer-brand" href="/" aria-label="The Caffeine Cartel, home"><img src="brand/wordmark-cream.svg" alt="The Caffeine Cartel. Bean there, done that."></a>
+    <div class="footer-links">
+      <a href="https://www.instagram.com/thecaffeinecartel.za/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/profile.php?id=61576680840491" target="_blank" rel="noopener">Facebook</a>
+      <a href="mailto:admin@thecaffeinecartel.co.za">Report a crime</a>
+    </div>
   </div>
   <div class="footer-bottom">
-    <span>© 2026 The Caffeine Cartel · All rights reserved</span>
-    <span>Bean there, done that. · Kempton Park · South Africa</span>
+    <span>© 2026 The Caffeine Cartel · Illegally good<span class="r">*</span></span>
+    <span><span class="r">*</span>It’s legal. We checked. · Bean there, done that. · South Africa</span>
   </div>
 </footer>
 

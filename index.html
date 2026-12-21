@@ -3,591 +3,215 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>The Caffeine Cartel — Bean there, done that.</title>
-<meta name="description" content="Thoughts on life, coffee, and whatever keeps us up at night. A specialty coffee brand from Kempton Park.">
-<meta property="og:title" content="The Caffeine Cartel — Bean there, done that.">
-<meta property="og:description" content="Thoughts on life, coffee, and whatever keeps us up at night.">
-<meta property="og:image" content="https://thecaffeinecartel.co.za/runner-dawn.jpg">
+<title>The Caffeine Cartel — Bad coffee is a crime. Good thing we’re a cartel.</title>
+<meta name="description" content="Dark roasts for early risers and stubborn runners. Bad coffee is a crime. Good thing we’re a cartel. Specialty coffee from South Africa.">
+<meta property="og:title" content="The Caffeine Cartel — Bad coffee is a crime. Good thing we’re a cartel.">
+<meta property="og:description" content="Dark roasts for early risers and stubborn runners. Illegally good.*">
+<meta property="og:image" content="https://thecaffeinecartel.co.za/hero-cartel.jpg">
 <meta property="og:url" content="https://thecaffeinecartel.co.za/">
 <meta property="og:type" content="website">
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cartel.css">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  :root {
-    --espresso:   #1A0F0A;
-    --dark-roast: #2E1A0E;
-    --roast-brown:#4A2C1A;
-    --amber:      #C4863A;
-    --golden:     #E8A84A;
-    --cream:      #F5E6D0;
-    --smoke:      #7A6A5A;
-    --ash:        #3D2E22;
-  }
-
-  body {
-    background-color: var(--espresso);
-    color: var(--cream);
-    font-family: 'Lora', Georgia, serif;
-    font-size: 15px;
-    line-height: 1.7;
-    min-height: 100vh;
-  }
-
-  /* ── NAVIGATION ─────────────────────────────── */
-  nav {
-    background: var(--dark-roast);
-    border-bottom: 1px solid var(--ash);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1.2rem 3rem;
-    gap: 1rem;
-  }
-
-  .nav-brand {
-    text-decoration: none;
-    line-height: 1.15;
-  }
-
-  .nav-brand-the {
-    display: block;
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-size: 0.75rem;
-    color: var(--amber);
-    letter-spacing: 0.04em;
-  }
-
-  .nav-brand-name {
-    display: block;
-    font-family: 'Playfair Display', serif;
-    font-weight: 900;
-    font-size: 1.1rem;
-    color: var(--cream);
-    letter-spacing: -0.01em;
-  }
-
-  .nav-links {
-    display: flex;
-    align-items: center;
-    gap: 2rem;
-    list-style: none;
-  }
-
-  .nav-links a {
-    color: var(--smoke);
-    text-decoration: none;
-    font-family: 'Space Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    transition: color 0.2s;
-  }
-
-  .nav-links a:hover { color: var(--amber); }
-
-  .nav-fb {
-    border: 1px solid var(--amber) !important;
-    padding: 0.35rem 0.9rem;
-    color: var(--amber) !important;
-  }
-
-  .nav-fb:hover {
-    background: var(--amber) !important;
-    color: var(--espresso) !important;
-  }
-
-  /* ── HERO ───────────────────────────────────── */
-  .hero {
-    background-color: var(--espresso);
-    background-image: radial-gradient(ellipse at top right, rgba(196,134,58,0.10) 0%, transparent 60%);
-    padding: 80px 60px;
-    text-align: center;
-  }
-
-  .hero-label {
-    font-family: 'Space Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.35em;
-    color: var(--amber);
-    text-transform: uppercase;
-    margin-bottom: 1.8rem;
-  }
-
-  .hero h1 {
-    font-family: 'Playfair Display', serif;
-    font-weight: 900;
-    font-size: clamp(52px, 8vw, 80px);
-    line-height: 0.95;
-    color: var(--cream);
-    margin-bottom: 1.2rem;
-  }
-
-  .hero-tagline {
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-size: clamp(18px, 3vw, 28px);
-    color: var(--smoke);
-    margin-bottom: 0.8rem;
-  }
-
-  .hero-desc {
-    font-family: 'Lora', serif;
-    font-style: italic;
-    font-size: 16px;
-    color: var(--smoke);
-    margin-bottom: 2rem;
-  }
-
-  .hero-rule {
-    width: 60px;
-    height: 1px;
-    background: var(--amber);
-    margin: 0 auto;
-    opacity: 0.6;
-  }
-
-  /* ── SHARED ─────────────────────────────────── */
-  .container {
-    max-width: 1100px;
-    margin: 0 auto;
-    padding: 0 2rem;
-  }
-
-  .section-label {
-    font-family: 'Space Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.25em;
-    text-transform: uppercase;
-    color: var(--amber);
-    margin-bottom: 1.5rem;
-    padding-bottom: 0.5rem;
-    border-bottom: 1px solid var(--ash);
-  }
-
-  /* ── FEATURED ───────────────────────────────── */
-  .featured {
-    padding: 3.5rem 0 3rem;
-    border-bottom: 1px solid var(--ash);
-  }
-
-  .featured-card {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0;
-    background: var(--dark-roast);
-    border: 1px solid var(--ash);
-    overflow: hidden;
-    min-height: 340px;
-  }
-
-  .featured-image {
-    position: relative;
-    min-height: 280px;
-    overflow: hidden;
-  }
-
-  .featured-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  .featured-image::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: rgba(196, 134, 58, 0.12);
-    pointer-events: none;
-  }
-
-  .featured-content {
-    padding: 2.5rem;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-
-  .post-meta {
-    font-family: 'Space Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.15em;
-    color: var(--amber);
-    text-transform: uppercase;
-    margin-bottom: 1rem;
-  }
-
-  .post-title {
-    font-family: 'Playfair Display', serif;
-    font-weight: 900;
-    font-size: 32px;
-    color: var(--cream);
-    line-height: 1.15;
-    margin-bottom: 1rem;
-  }
-
-  .post-excerpt {
-    font-family: 'Lora', serif;
-    font-size: 15px;
-    color: rgba(245, 230, 208, 0.85);
-    line-height: 1.7;
-  }
-
-  .read-more {
-    display: inline-block;
-    margin-top: 1.8rem;
-    color: var(--amber);
-    font-family: 'Space Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-
-  .read-more:hover { color: var(--golden); }
-
-  /* ── ARCHIVE GRID ───────────────────────────── */
-  .blog-section {
-    padding: 3.5rem 0 3rem;
-    border-bottom: 1px solid var(--ash);
-  }
-
-  .blog-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
-  }
-
-  .blog-card {
-    background: var(--dark-roast);
-    border: 1px solid var(--ash);
-    overflow: hidden;
-    transition: border-color 0.2s;
-  }
-
-  .blog-card:hover { border-color: var(--amber); }
-
-  .card-image {
-    height: 200px;
-    background: var(--roast-brown);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--smoke);
-    font-family: 'Space Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    overflow: hidden;
-  }
-
-  .card-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-  }
-
-  .card-body { padding: 1.5rem; }
-
-  .card-tag {
-    font-family: 'Space Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--amber);
-    display: block;
-    margin-bottom: 0.6rem;
-  }
-
-  .card-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--cream);
-    line-height: 1.3;
-    margin-bottom: 0.5rem;
-    display: block;
-  }
-
-  .card-title a {
-    color: var(--cream);
-    text-decoration: none;
-    transition: color 0.2s;
-  }
-
-  .card-title a:hover { color: var(--amber); }
-
-  .card-title.is-soon { opacity: 0.5; }
-
-  .card-date {
-    font-family: 'Space Mono', monospace;
-    font-size: 9px;
-    color: var(--smoke);
-    letter-spacing: 0.1em;
-    margin-top: 0.5rem;
-  }
-
-  .coming-soon-badge {
-    display: inline-block;
-    font-family: 'Space Mono', monospace;
-    font-size: 9px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--smoke);
-    border: 1px solid var(--ash);
-    padding: 0.2rem 0.6rem;
-    margin-top: 0.7rem;
-  }
-
-  /* ── QUOTE STRIP ────────────────────────────── */
-  .quote-strip {
-    background: var(--dark-roast);
-    border-top: 1px solid var(--ash);
-    border-bottom: 1px solid var(--ash);
-    padding: 48px 2rem;
-    text-align: center;
-  }
-
-  .quote-strip blockquote {
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-size: 22px;
-    color: var(--cream);
-    max-width: 640px;
-    margin: 0 auto 1.8rem;
-    line-height: 1.55;
-  }
-
-  .fb-link {
-    display: inline-block;
-    color: var(--amber);
-    text-decoration: none;
-    font-family: 'Space Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    border: 1px solid var(--amber);
-    padding: 0.7rem 1.8rem;
-    transition: background 0.2s, color 0.2s;
-  }
-
-  .fb-link:hover {
-    background: var(--amber);
-    color: var(--espresso);
-  }
-
-  /* ── FOOTER ─────────────────────────────────── */
-  footer {
-    background: var(--espresso);
-    border-top: 1px solid var(--ash);
-    padding: 48px 60px;
-  }
-
-  .footer-inner {
-    max-width: 1100px;
-    margin: 0 auto 2rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .footer-brand {
-    text-decoration: none;
-    line-height: 1.15;
-  }
-
-  .footer-brand-the {
-    display: block;
-    font-family: 'Playfair Display', serif;
-    font-style: italic;
-    font-size: 0.75rem;
-    color: var(--amber);
-  }
-
-  .footer-brand-name {
-    display: block;
-    font-family: 'Playfair Display', serif;
-    font-weight: 900;
-    font-size: 1.1rem;
-    color: var(--cream);
-  }
-
-  .footer-fb {
-    color: var(--amber);
-    text-decoration: none;
-    font-family: 'Space Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    transition: color 0.2s;
-  }
-
-  .footer-fb:hover { color: var(--golden); }
-
-  .footer-bottom {
-    max-width: 1100px;
-    margin: 0 auto;
-    border-top: 1px solid var(--ash);
-    padding-top: 1.2rem;
-    font-family: 'Space Mono', monospace;
-    font-size: 9px;
-    color: var(--smoke);
-    letter-spacing: 0.1em;
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.4rem;
-  }
-
-  /* ── RESPONSIVE ─────────────────────────────── */
-  @media (max-width: 700px) {
-    nav {
-      flex-direction: column;
-      align-items: center;
-      padding: 1rem 1.2rem;
-      text-align: center;
-      gap: 0.8rem;
-    }
-
-    .nav-links {
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
-    .hero { padding: 48px 24px; }
-
-    .featured-card { grid-template-columns: 1fr; }
-
-    .blog-grid { grid-template-columns: 1fr; }
-
-    footer {
-      padding: 48px 24px;
-      text-align: center;
-    }
-
-    .footer-inner {
-      flex-direction: column;
-      gap: 1.5rem;
-      text-align: center;
-    }
-
-    .footer-bottom {
-      justify-content: center;
-      text-align: center;
-    }
+  body { background: var(--blackout); color: var(--cream); font-family: var(--font-body); font-size: 16px; line-height: 1.65; }
+  a { color: inherit; }
+  .label { font-family: var(--font-label); font-weight: 700; font-size: 12px; letter-spacing: 0.25em; text-transform: uppercase; color: var(--red); }
+  .container { max-width: 1180px; margin: 0 auto; padding: 0 2rem; }
+
+  /* HERO */
+  .hero { display: grid; grid-template-columns: 1.1fr 0.9fr; min-height: clamp(560px, calc(100vh - 70px), 860px); border-bottom: 3px solid var(--red); }
+  .hero-copy { padding: 6rem 3rem 4rem 4rem; display: flex; flex-direction: column; justify-content: center; }
+  .hero h1 { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(3.4rem, 8.2vw, 8.4rem); line-height: 0.92; margin: 1.2rem 0 0.4rem; }
+  .hero h1 .r { color: var(--red); display: block; font-size: 0.62em; margin-top: 0.25em; }
+  .hero-sub { font-size: 1.15rem; color: var(--cream-soft); max-width: 520px; margin-top: 1.6rem; }
+  .hero-sub .ast { font-weight: 700; }
+  .hero .fine-print { margin-top: 0.6rem; }
+  .hero-ctas { display: flex; gap: 1rem; margin-top: 2.2rem; flex-wrap: wrap; }
+  .btn { font-family: var(--font-label); font-weight: 700; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; text-decoration: none; padding: 1rem 1.6rem; border: 2px solid var(--red); transition: background .2s, color .2s; }
+  .btn-red { background: var(--red); color: var(--blackout); }
+  .btn-red:hover { background: var(--cream); border-color: var(--cream); }
+  .btn-line { color: var(--cream); }
+  .btn-line:hover { background: var(--red); color: var(--blackout); }
+  .hero-photo { position: relative; overflow: hidden; background: var(--roast-brown); }
+  .hero-photo img.photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: contrast(1.08); }
+  .hero-photo .stamp { position: absolute; right: 5%; top: 5%; width: 34%; max-width: 190px; transform: rotate(-12deg); opacity: 0.92; mix-blend-mode: screen; }
+  .hero-photo .exhibit { position: absolute; left: 1.2rem; top: 1.2rem; background: var(--cream); color: var(--blackout); font-family: var(--font-label); font-weight: 700; font-size: 11px; letter-spacing: 0.15em; padding: 0.35rem 0.7rem; }
+
+  /* TICKER */
+  .ticker { background: var(--red); color: var(--blackout); overflow: hidden; white-space: nowrap; border-bottom: 3px solid var(--blackout); }
+  .ticker-track { display: inline-block; padding: 0.85rem 0; font-family: var(--font-display); font-size: 1.5rem; letter-spacing: 0.04em; text-transform: uppercase; animation: tick 38s linear infinite; }
+  .ticker-track span { margin: 0 1.4rem; }
+  @keyframes tick { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
+
+  /* SECTIONS */
+  section.block { padding: 5rem 0; border-bottom: 1px solid var(--ash); }
+  .sec-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; margin-bottom: 2.2rem; border-bottom: 2px solid var(--cream); padding-bottom: 0.8rem; }
+  .sec-head h2 { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1; }
+
+  /* FEATURED */
+  .featured-card { display: grid; grid-template-columns: 1fr 1fr; background: var(--panel); border: 1px solid var(--ash); text-decoration: none; color: inherit; transition: border-color .2s; }
+  .featured-card:hover { border-color: var(--red); }
+  .featured-card img { width: 100%; height: 100%; min-height: 340px; object-fit: cover; display: block; filter: grayscale(0.15) contrast(1.1); }
+  .featured-body { padding: 2.6rem; display: flex; flex-direction: column; justify-content: space-between; }
+  .featured-body h3 { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: 2.4rem; line-height: 1.02; margin: 0.8rem 0 1rem; }
+  .featured-body p { color: var(--cream-soft); }
+  .read-more { font-family: var(--font-label); font-weight: 700; font-size: 12px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--red); margin-top: 1.6rem; }
+
+  /* ARCHIVE */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 1.5rem; }
+  .card { background: var(--panel); border: 1px solid var(--ash); text-decoration: none; color: inherit; transition: border-color .2s, transform .2s; display: block; }
+  .card:hover { border-color: var(--red); transform: translateY(-3px); }
+  .card img { width: 100%; height: 210px; object-fit: cover; display: block; filter: grayscale(0.2) contrast(1.1); }
+  .card-body { padding: 1.4rem; }
+  .card-file { font-family: var(--font-label); font-size: 11px; letter-spacing: 0.15em; color: var(--red); font-weight: 700; }
+  .card h3 { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: 1.55rem; line-height: 1.05; margin: 0.5rem 0; }
+  .card-date { font-family: var(--font-label); font-size: 11px; color: var(--smoke); }
+
+  /* MEMO */
+  .memo-wrap { background: var(--cream); color: var(--blackout); }
+  .memo { max-width: 860px; margin: 0 auto; padding: 5rem 2rem; position: relative; font-family: var(--font-label); }
+  .memo h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(3.5rem, 9vw, 6rem); line-height: 1; letter-spacing: 0.03em; }
+  .memo .meta { border-top: 3px solid var(--blackout); border-bottom: 3px solid var(--blackout); padding: 1rem 0; margin: 1.2rem 0 2rem; font-size: 1rem; line-height: 1.9; }
+  .memo .meta b { display: inline-block; width: 5.5rem; }
+  .memo p { font-size: 1.3rem; font-weight: 700; line-height: 1.55; margin-bottom: 1.2rem; }
+  .memo p.small { font-size: 1rem; font-weight: 400; }
+  .memo .stamp-box { position: absolute; right: 2rem; top: 5.5rem; border: 6px solid var(--red); color: var(--red); font-family: var(--font-display); font-size: 2.4rem; letter-spacing: 0.12em; padding: 0.1rem 1rem; transform: rotate(9deg); opacity: 0.85; }
+
+  /* RECRUITING */
+  .recruit { background: var(--red); color: var(--blackout); padding: 5.5rem 0; }
+  .recruit .container { display: grid; grid-template-columns: 1.3fr 1fr; gap: 3rem; align-items: center; }
+  .recruit h2 { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(3.2rem, 8vw, 7rem); line-height: 0.92; }
+  .recruit p { font-size: 1.15rem; margin-bottom: 1rem; }
+  .recruit .num { font-family: var(--font-label); font-weight: 700; font-size: 1.4rem; letter-spacing: 0.1em; margin-bottom: 1.2rem; }
+  .recruit .fine { font-family: var(--font-label); font-size: 12px; }
+  .recruit .fine .w { color: var(--cream); }
+  .recruit .btn-dark { background: var(--blackout); color: var(--cream); border-color: var(--blackout); display: inline-block; margin-top: 1rem; }
+  .recruit .btn-dark:hover { background: var(--cream); color: var(--blackout); border-color: var(--cream); }
+  .id-card { background: var(--cream); padding: 1.6rem 1.8rem; transform: rotate(-4deg); box-shadow: 0 18px 40px rgba(0,0,0,.35); font-family: var(--font-label); }
+  .id-card .row { display: flex; justify-content: space-between; font-weight: 700; font-size: 12px; letter-spacing: 0.15em; border-bottom: 2px solid var(--blackout); padding-bottom: 0.6rem; margin-bottom: 1rem; }
+  .id-card .big { font-family: var(--font-display); font-size: 1.4rem; text-transform: uppercase; }
+  .id-card .no { font-family: var(--font-marker); color: var(--red); font-size: 3rem; line-height: 1.1; }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; min-height: 0; }
+    .hero-copy { padding: 3.5rem 1.4rem 2.5rem; }
+    .hero-photo { min-height: 420px; }
+    .featured-card, .recruit .container { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: 1fr; }
+    .memo .stamp-box { position: static; display: inline-block; margin-bottom: 1rem; font-size: 1.8rem; }
   }
 </style>
 </head>
 <body>
 
-<nav>
-  <a class="nav-brand" href="/">
-    <span class="nav-brand-the">The</span>
-    <span class="nav-brand-name">Caffeine Cartel</span>
+<nav class="cc-nav">
+  <a class="nav-brand" href="/" aria-label="The Caffeine Cartel, home">
+    <img src="brand/bean-cream.svg" alt="">
+    <span><span class="nav-brand-the">THE</span><span class="nav-brand-name">Caffeine Cartel</span></span>
   </a>
   <ul class="nav-links">
     <li><a href="/">Home</a></li>
-    <li><a href="https://www.facebook.com/profile.php?id=61576680840491" target="_blank" class="nav-fb">Facebook</a></li>
+    <li><a href="/#files">The Files</a></li>
+    <li><a href="https://www.instagram.com/thecaffeinecartel.za/" target="_blank" rel="noopener">Instagram</a></li>
+    <li><a href="https://www.facebook.com/profile.php?id=61576680840491" target="_blank" rel="noopener" class="nav-fb">Facebook</a></li>
   </ul>
 </nav>
 
-<!-- HERO -->
-<section class="hero">
-  <p class="hero-label">Est. 2025 · Kempton Park, South Africa</p>
-  <h1>The Caffeine<br>Cartel</h1>
-  <p class="hero-tagline">Bean there, done that.</p>
-  <p class="hero-desc">Thoughts on life, coffee, and whatever keeps us up at night.</p>
-  <div class="hero-rule"></div>
-</section>
+
+<header class="hero">
+  <div class="hero-copy">
+    <p class="label">File CC-2027 · South Africa</p>
+    <h1>Bad coffee is a crime.<span class="r">Good thing we’re a cartel.</span></h1>
+    <p class="hero-sub">Dark roasts for early risers, stubborn runners and anyone who has ever stared into an office urn and felt nothing. First shipments land in 2027<span class="ast">*</span></p>
+    <p class="fine-print">*Pending paperwork. And beans. Mostly beans.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-red" href="#recruiting">Join the Cartel</a>
+      <a class="btn btn-line" href="#files">Read the files</a>
+    </div>
+  </div>
+  <div class="hero-photo">
+    <img class="photo" src="hero-cartel.jpg" alt="A black espresso cup steaming on a dark steel counter, lit by a single hard flash, with spilled coffee grounds">
+    <span class="exhibit">EXHIBIT A</span>
+    <img class="stamp" src="brand/stamp-red.svg" alt="">
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div class="ticker-track">
+  <span>Illegally good*</span><span>·</span><span>Bean there, done that.</span><span>·</span><span>Roasted. Ruthless. Remarkable.</span><span>·</span><span>No half measures</span><span>·</span><span>The Cartel does not negotiate with instant</span><span>·</span>
+  <span>Illegally good*</span><span>·</span><span>Bean there, done that.</span><span>·</span><span>Roasted. Ruthless. Remarkable.</span><span>·</span><span>No half measures</span><span>·</span><span>The Cartel does not negotiate with instant</span><span>·</span>
+</div></div>
 
 <div class="container">
-
-  <!-- FEATURED POST -->
-  <section class="featured">
-    <div class="section-label">Featured Post</div>
-    <div class="featured-card">
-      <div class="featured-image">
-        <img src="runner-dawn.jpg" alt="A runner's shadow holding a steaming coffee on a Highveld dirt road at sunrise">
-      </div>
-      <div class="featured-content">
+  <section class="block" id="files">
+    <div class="sec-head"><h2>The Files</h2><span class="label">Declassified · 04 on record</span></div>
+    <a class="featured-card" href="21km-trap.html">
+      <img src="runner-dawn.jpg" alt="A runner's shadow holding a steaming coffee on a Highveld dirt road at sunrise">
+      <div class="featured-body">
         <div>
-          <div class="post-meta">Reflection · December 2026</div>
-          <h2 class="post-title">The 21.1KM Trap: Why The Cartel Spits on Half Measures</h2>
-          <p class="post-excerpt">The most dangerous distance in the world isn't the full marathon. It's the half. Where "good enough" plants its flag and ambition retires early. We're not buying it.</p>
+          <span class="card-file">FILE NO. 04 · DECEMBER 2026</span>
+          <h3>The 21.1KM Trap: Why The Cartel Spits on Half Measures</h3>
+          <p>The most dangerous distance in the world isn’t the full marathon. It’s the half. Where “good enough” plants its flag and ambition retires early. We’re not buying it.</p>
         </div>
-        <a href="21km-trap.html" class="read-more">Read the story →</a>
+        <span class="read-more">Open the file →</span>
       </div>
-    </div>
-  </section>
-
-  <!-- ARCHIVE GRID -->
-  <section class="blog-section">
-    <div class="section-label">From the archive</div>
-    <div class="blog-grid">
-
-      <!-- Blog 3 -->
-      <div class="blog-card">
-        <div class="card-image">
-          <img src="coffee-history.png" alt="A vintage coffee roaster">
-        </div>
-        <div class="card-body">
-          <span class="card-tag">Coffee</span>
-          <h3 class="card-title"><a href="blog-3-coffee-history.html">What the History of Coffee Teaches You</a></h3>
-          <p class="card-date">May 2026</p>
-        </div>
-      </div>
-
-      <!-- Blog 2 -->
-      <div class="blog-card">
-        <div class="card-image">
-          <img src="cup.jpeg" alt="A steaming cup of coffee">
-        </div>
-        <div class="card-body">
-          <span class="card-tag">Life</span>
-          <h3 class="card-title"><a href="ready-or-not.html">On Starting Things You're Not Ready For</a></h3>
-          <p class="card-date">April 2026</p>
-        </div>
-      </div>
-
-      <!-- Blog 1 -->
-      <div class="blog-card">
-        <div class="card-image">
-          <img src="beans.jpeg" alt="Coffee beans roasting">
-        </div>
-        <div class="card-body">
-          <span class="card-tag">Life &amp; reflection</span>
-          <h3 class="card-title"><a href="why-not.html">Why I Started The Caffeine Cartel</a></h3>
-          <p class="card-date">April 2026</p>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-</div>
-
-<!-- QUOTE STRIP -->
-<div class="quote-strip">
-  <blockquote>"We're building something here — one cup, one story, one honest conversation at a time."</blockquote>
-  <a href="https://www.facebook.com/profile.php?id=61576680840491" target="_blank" class="fb-link">Find us on Facebook →</a>
-</div>
-
-<footer>
-  <div class="footer-inner">
-    <a class="footer-brand" href="/">
-      <span class="footer-brand-the">The</span>
-      <span class="footer-brand-name">Caffeine Cartel</span>
     </a>
-    <a href="https://www.facebook.com/profile.php?id=61576680840491" target="_blank" class="footer-fb">Find us on Facebook →</a>
+    <div class="grid">
+      <a class="card" href="blog-3-coffee-history.html"><img src="coffee-history.png" alt="A vintage coffee roaster"><div class="card-body"><span class="card-file">FILE NO. 03 · COFFEE</span><h3>What the History of Coffee Teaches You</h3><span class="card-date">May 2026</span></div></a>
+      <a class="card" href="ready-or-not.html"><img src="cup.jpeg" alt="A steaming cup of coffee"><div class="card-body"><span class="card-file">FILE NO. 02 · LIFE</span><h3>On Starting Things You’re Not Ready For</h3><span class="card-date">April 2026</span></div></a>
+      <a class="card" href="why-not.html"><img src="beans.jpeg" alt="Coffee beans roasting"><div class="card-body"><span class="card-file">FILE NO. 01 · ORIGIN</span><h3>Why I Started The Caffeine Cartel</h3><span class="card-date">April 2026</span></div></a>
+    </div>
+  </section>
+</div>
+
+<div class="memo-wrap">
+  <div class="memo">
+    <h2>MEMO</h2>
+    <div class="stamp-box">CLASSIFIED</div>
+    <div class="meta"><b>TO:</b> Anyone still drinking instant<br><b>FROM:</b> The Cartel<br><b>RE:</b> Your situation</div>
+    <p>It has come to our attention that you are still drinking instant.</p>
+    <p>This will be addressed.</p>
+    <p class="small">The Caffeine Cartel is a deeply petty syndicate with exactly one criminal enterprise: putting the office urn, the sad garage filter and the jar of brown dust out of business. We roast dark, we run early, and we don’t do half measures.</p>
+  </div>
+</div>
+
+<section class="recruit" id="recruiting">
+  <div class="container">
+    <div>
+      <h2>The Cartel is recruiting.</h2>
+      <p class="num">ASSOCIATES 0001 – 0100</p>
+      <p>Every Associate gets a number. It goes on your first bag, and it’s yours for life. Low numbers are a flex. We don’t make the rules. Actually, we do.</p>
+      <p class="fine"><span class="w">*</span>Applications close when the beans run out. The first batch is 6 kg. Do the maths.</p>
+      <a class="btn btn-dark" href="https://www.instagram.com/thecaffeinecartel.za/" target="_blank" rel="noopener">DM us for your number →</a>
+    </div>
+    <div class="id-card" aria-hidden="true">
+      <div class="row"><span>THE CAFFEINE CARTEL</span><span>ID</span></div>
+      <div class="big">Associate No.</div>
+      <div class="no">00__</div>
+      <div style="font-size:11px;margin-top:.8rem">CLEARANCE: DARK ROAST · STATUS: CAFFEINATED</div>
+    </div>
+  </div>
+</section>
+
+<footer class="cc-footer">
+  <div class="footer-inner">
+    <a class="footer-brand" href="/" aria-label="The Caffeine Cartel, home"><img src="brand/wordmark-cream.svg" alt="The Caffeine Cartel. Bean there, done that."></a>
+    <div class="footer-links">
+      <a href="https://www.instagram.com/thecaffeinecartel.za/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/profile.php?id=61576680840491" target="_blank" rel="noopener">Facebook</a>
+      <a href="mailto:admin@thecaffeinecartel.co.za">Report a crime</a>
+    </div>
   </div>
   <div class="footer-bottom">
-    <span>© 2026 The Caffeine Cartel · All rights reserved</span>
-    <span>Bean there, done that. · Kempton Park · South Africa</span>
+    <span>© 2026 The Caffeine Cartel · Illegally good<span class="r">*</span></span>
+    <span><span class="r">*</span>It’s legal. We checked. · Bean there, done that. · South Africa</span>
   </div>
 </footer>
+
 
 </body>
 </html>

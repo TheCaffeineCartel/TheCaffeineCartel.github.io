@@ -1,58 +1,65 @@
 /* ==========================================================
-   THE CAFFEINE CARTEL — shared site styles
+   THE CAFFEINE CARTEL — shared site styles (CI v3, Dec 2026)
+   "Bad coffee is a crime. Good thing we're a cartel."
    Brand tokens, navigation, footer and post navigation.
    Every page links this file. Change it here, it changes everywhere.
-   See the CI guide before adding new colours or fonts.
+   Palette: Blackout, Espresso, Kraft, Cream, Stamp Red (only accent).
+   Type: Anton (display), Inter (body), Space Mono (case-file labels),
+         Permanent Marker (red scribbles only).
    ========================================================== */
 
 :root {
-  /* Core palette */
-  --espresso:    #1A0F0A;  /* page background */
-  --dark-roast:  #2E1A0E;  /* nav, cards, panels */
-  --roast-brown: #4A2C1A;  /* image placeholders, deep accents */
-  --amber:       #C4863A;  /* labels, links, accents */
-  --golden:      #E8A84A;  /* hover, emphasis */
-  --cream:       #F5E6D0;  /* headlines, primary text */
-  --smoke:       #7A6A5A;  /* metadata, muted text */
-  --ash:         #3D2E22;  /* borders and rules */
-  --cream-soft:  rgba(245, 230, 208, 0.88); /* long-form body text */
+  /* CI v3 palette */
+  --blackout:    #111111;
+  --espresso:    #111111;  /* page background (legacy name kept) */
+  --panel:       #1C1A19;
+  --dark-roast:  #1C1A19;  /* legacy name: nav, cards, panels */
+  --roast-brown: #2A2522;
+  --kraft:       #B9946A;
+  --cream:       #F5E6D0;
+  --red:         #E74732;  /* Stamp Red: the only accent */
+  --amber:       #E74732;  /* legacy name now points to Stamp Red */
+  --golden:      #FF6B55;  /* hover */
+  --smoke:       #8C8279;  /* metadata, muted text */
+  --ash:         #2E2A27;  /* borders and rules */
+  --cream-soft:  rgba(245, 230, 208, 0.88);
 
   /* Type */
-  --font-display: 'Playfair Display', Georgia, serif;
-  --font-body:    'Lora', Georgia, serif;
+  --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --font-body:    'Inter', Arial, sans-serif;
   --font-label:   'Space Mono', 'Courier New', monospace;
+  --font-marker:  'Permanent Marker', cursive;
 }
+
+::selection { background: var(--red); color: var(--blackout); }
 
 /* ── NAVIGATION ─────────────────────────────── */
 .cc-nav {
-  background: var(--dark-roast);
-  border-bottom: 1px solid var(--ash);
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1.2rem 3rem;
-  gap: 1rem;
-  position: sticky;
-  top: 0;
-  z-index: 100;
+  background: var(--blackout);
+  border-bottom: 3px solid var(--red);
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 0.9rem 3rem; gap: 1rem;
+  position: sticky; top: 0; z-index: 100;
 }
-.cc-nav .nav-brand { text-decoration: none; line-height: 1.15; }
+.cc-nav .nav-brand { text-decoration: none; display: flex; align-items: center; gap: 0.7rem; line-height: 1; }
+.cc-nav .nav-brand img { width: 34px; height: 34px; display: block; }
 .cc-nav .nav-brand-the {
-  display: block; font-family: var(--font-display); font-style: italic;
-  font-size: 0.75rem; color: var(--amber); letter-spacing: 0.04em;
+  display: block; font-family: var(--font-label); font-weight: 700; font-style: normal;
+  font-size: 0.62rem; color: var(--cream); letter-spacing: 0.4em; margin-bottom: 0.2rem;
 }
 .cc-nav .nav-brand-name {
-  display: block; font-family: var(--font-display); font-weight: 900;
-  font-size: 1.1rem; color: var(--cream); letter-spacing: -0.01em;
+  display: block; font-family: var(--font-display); font-weight: 400;
+  font-size: 1.45rem; color: var(--cream); letter-spacing: 0.01em; text-transform: uppercase;
 }
-.cc-nav .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; margin: 0; padding: 0; }
+.cc-nav .nav-brand-name::after { content: '*'; color: var(--red); margin-left: 0.08em; }
+.cc-nav .nav-links { display: flex; align-items: center; gap: 1.6rem; list-style: none; margin: 0; padding: 0; }
 .cc-nav .nav-links a {
-  color: var(--smoke); text-decoration: none; font-family: var(--font-label);
-  font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; transition: color 0.2s;
+  color: var(--cream); text-decoration: none; font-family: var(--font-label); font-weight: 700;
+  font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; transition: color 0.2s;
 }
-.cc-nav .nav-links a:hover { color: var(--amber); }
-.cc-nav .nav-links a.nav-fb { border: 1px solid var(--amber); padding: 0.35rem 0.9rem; color: var(--amber); }
-.cc-nav .nav-links a.nav-fb:hover { background: var(--amber); color: var(--espresso); }
+.cc-nav .nav-links a:hover { color: var(--red); }
+.cc-nav .nav-links a.nav-fb, .cc-nav .nav-links a.nav-cta { background: var(--red); padding: 0.5rem 1rem; color: var(--blackout); }
+.cc-nav .nav-links a.nav-fb:hover, .cc-nav .nav-links a.nav-cta:hover { background: var(--cream); color: var(--blackout); }
 
 /* ── POST NAVIGATION (bottom of articles) ───── */
 .cc-post-nav {
@@ -60,35 +67,50 @@
   display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
 }
 .cc-post-nav a {
-  color: var(--amber); text-decoration: none; font-family: var(--font-label);
-  font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.2s;
+  color: var(--red); text-decoration: none; font-family: var(--font-label); font-weight: 700;
+  font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.2s;
 }
-.cc-post-nav a:hover { color: var(--golden); }
+.cc-post-nav a:hover { color: var(--cream); }
 
 /* ── FOOTER ─────────────────────────────────── */
-.cc-footer { background: var(--espresso); border-top: 1px solid var(--ash); padding: 48px 60px; }
+.cc-footer { background: var(--blackout); border-top: 3px solid var(--red); padding: 56px 60px 40px; }
 .cc-footer .footer-inner {
   max-width: 1100px; margin: 0 auto 2rem;
-  display: flex; justify-content: space-between; align-items: center;
+  display: flex; justify-content: space-between; align-items: center; gap: 2rem;
 }
-.cc-footer .footer-brand { text-decoration: none; line-height: 1.15; }
-.cc-footer .footer-brand-the { display: block; font-family: var(--font-display); font-style: italic; font-size: 0.75rem; color: var(--amber); }
-.cc-footer .footer-brand-name { display: block; font-family: var(--font-display); font-weight: 900; font-size: 1.1rem; color: var(--cream); }
-.cc-footer .footer-fb {
-  color: var(--amber); text-decoration: none; font-family: var(--font-label); font-size: 10px;
+.cc-footer .footer-brand { text-decoration: none; line-height: 1; display: block; }
+.cc-footer .footer-brand img { width: 200px; height: auto; display: block; }
+.cc-footer .footer-brand-the { display: block; font-family: var(--font-label); font-weight: 700; font-size: 0.62rem; letter-spacing: 0.4em; color: var(--cream); margin-bottom: 0.2rem; }
+.cc-footer .footer-brand-name { display: block; font-family: var(--font-display); font-weight: 400; font-size: 1.6rem; color: var(--cream); text-transform: uppercase; }
+.cc-footer .footer-brand-name::after { content: '*'; color: var(--red); }
+.cc-footer .footer-links { display: flex; gap: 1.4rem; flex-wrap: wrap; }
+.cc-footer .footer-fb, .cc-footer .footer-links a {
+  color: var(--cream); text-decoration: none; font-family: var(--font-label); font-weight: 700; font-size: 11px;
   letter-spacing: 0.15em; text-transform: uppercase; transition: color 0.2s;
 }
-.cc-footer .footer-fb:hover { color: var(--golden); }
+.cc-footer .footer-fb:hover, .cc-footer .footer-links a:hover { color: var(--red); }
 .cc-footer .footer-bottom {
   max-width: 1100px; margin: 0 auto; border-top: 1px solid var(--ash); padding-top: 1.2rem;
-  font-family: var(--font-label); font-size: 9px; color: var(--smoke); letter-spacing: 0.1em;
+  font-family: var(--font-label); font-size: 10px; color: var(--smoke); letter-spacing: 0.1em;
   display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.4rem;
 }
+.cc-footer .footer-bottom .r { color: var(--red); }
+
+/* ── SHARED BITS ────────────────────────────── */
+.fine-print { font-family: var(--font-label); font-size: 11px; color: var(--smoke); letter-spacing: 0.04em; }
+.fine-print::first-letter, .ast { color: var(--red); }
+.redact { background: currentColor; color: inherit; padding: 0 0.15em; border-radius: 1px; }
+.marker { font-family: var(--font-marker); color: var(--red); }
 
 @media (max-width: 700px) {
-  .cc-nav { flex-direction: column; padding: 1rem 1.2rem; gap: 0.8rem; text-align: center; }
-  .cc-nav .nav-links { justify-content: center; flex-wrap: wrap; }
+  .cc-nav { flex-direction: column; padding: 0.9rem 1.2rem; gap: 0.8rem; text-align: center; }
+  .cc-nav .nav-links { justify-content: center; flex-wrap: wrap; gap: 1rem; }
   .cc-footer { padding: 48px 24px; text-align: center; }
   .cc-footer .footer-inner { flex-direction: column; gap: 1.5rem; }
+  .cc-footer .footer-brand img { margin: 0 auto; }
+  .cc-footer .footer-links { justify-content: center; }
   .cc-footer .footer-bottom { justify-content: center; }
 }
+
+/* Anton has no italic: keep emphasised words upright, red does the shouting */
+h1 em, h2 em, h3 em, .slam em, .signoff-big em, .lede em { font-style: normal; }
