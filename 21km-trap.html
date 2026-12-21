@@ -11,18 +11,19 @@
 <meta property="og:type" content="article">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cartel.css">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    --espresso:   #1A0F0A;
+    --espresso: #1A0F0A;
     --dark-roast: #2E1A0E;
-    --roast-brown:#4A2C1A;
-    --amber:      #C4863A;
-    --golden:     #E8A84A;
-    --cream:      #F5E6D0;
-    --smoke:      #7A6A5A;
-    --ash:        #3D2E22;
+    --roast-brown: #4A2C1A;
+    --amber: #C4863A;
+    --golden: #E8A84A;
+    --cream: #F5E6D0;
+    --smoke: #7A6A5A;
+    --ash: #3D2E22;
   }
 
   body {
@@ -46,23 +47,6 @@
     top: 0;
     z-index: 100;
   }
-  .nav-brand { text-decoration: none; line-height: 1.15; }
-  .nav-brand-the {
-    display: block; font-family: 'Playfair Display', serif; font-style: italic;
-    font-size: 0.75rem; color: var(--amber); letter-spacing: 0.04em;
-  }
-  .nav-brand-name {
-    display: block; font-family: 'Playfair Display', serif; font-weight: 900;
-    font-size: 1.1rem; color: var(--cream); letter-spacing: -0.01em;
-  }
-  .nav-links { display: flex; align-items: center; gap: 2rem; list-style: none; }
-  .nav-links a {
-    color: var(--smoke); text-decoration: none; font-family: 'Space Mono', monospace;
-    font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--amber); }
-  .nav-fb { border: 1px solid var(--amber) !important; padding: 0.35rem 0.9rem; color: var(--amber) !important; }
-  .nav-fb:hover { background: var(--amber) !important; color: var(--espresso) !important; }
 
   /* ── HERO ── */
   .hero {
@@ -185,36 +169,11 @@
     text-transform: uppercase; color: var(--smoke);
   }
 
-  .post-nav {
-    max-width: 720px; margin: 0 auto 4rem; padding: 0 2rem;
-    display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
-  }
-  .post-nav a {
-    color: var(--amber); text-decoration: none; font-family: 'Space Mono', monospace;
-    font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; transition: color 0.2s;
-  }
-  .post-nav a:hover { color: var(--golden); }
-
   /* ── FOOTER (matches homepage) ── */
   footer { background: var(--espresso); border-top: 1px solid var(--ash); padding: 48px 60px; }
-  .footer-inner { max-width: 1100px; margin: 0 auto 2rem; display: flex; justify-content: space-between; align-items: center; }
-  .footer-brand { text-decoration: none; line-height: 1.15; }
-  .footer-brand-the { display: block; font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.75rem; color: var(--amber); }
-  .footer-brand-name { display: block; font-family: 'Playfair Display', serif; font-weight: 900; font-size: 1.1rem; color: var(--cream); }
-  .footer-fb {
-    color: var(--amber); text-decoration: none; font-family: 'Space Mono', monospace; font-size: 10px;
-    letter-spacing: 0.15em; text-transform: uppercase; transition: color 0.2s;
-  }
-  .footer-fb:hover { color: var(--golden); }
-  .footer-bottom {
-    max-width: 1100px; margin: 0 auto; border-top: 1px solid var(--ash); padding-top: 1.2rem;
-    font-family: 'Space Mono', monospace; font-size: 9px; color: var(--smoke); letter-spacing: 0.1em;
-    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.4rem;
-  }
 
   @media (max-width: 700px) {
     body { font-size: 16px; }
-    nav { flex-direction: column; padding: 1rem 1.2rem; gap: 0.8rem; text-align: center; }
     .hero { height: 78vh; }
     .hero img { object-position: 34% 40%; }
     .hero-content { padding: 2rem 1.3rem 2.5rem; }
@@ -222,15 +181,12 @@
     .exhibits li { grid-template-columns: 1fr; gap: 0.3rem; }
     .stats { grid-template-columns: 1fr; }
     .warning { padding: 1.5rem 1.3rem; }
-    footer { padding: 48px 24px; text-align: center; }
-    .footer-inner { flex-direction: column; gap: 1.5rem; }
-    .footer-bottom { justify-content: center; }
   }
 </style>
 </head>
 <body>
 
-<nav>
+<nav class="cc-nav">
   <a class="nav-brand" href="/">
     <span class="nav-brand-the">The</span>
     <span class="nav-brand-name">Caffeine Cartel</span>
@@ -351,12 +307,12 @@
 
 </article>
 
-<div class="post-nav">
+<div class="cc-post-nav">
   <a href="blog-3-coffee-history.html">← What the History of Coffee Teaches You</a>
   <a href="/">All stories →</a>
 </div>
 
-<footer>
+<footer class="cc-footer">
   <div class="footer-inner">
     <a class="footer-brand" href="/">
       <span class="footer-brand-the">The</span>

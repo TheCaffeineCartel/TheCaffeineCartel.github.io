@@ -4,18 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>What the History of Coffee Teaches You — The Caffeine Cartel</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lora:ital,wght@0,400;0,500;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cartel.css">
   <style>
     :root {
-      --espresso:    #1a0f0a;
-      --dark-roast:  #231409;
-      --mid-roast:   #3b1f10;
-      --gold:        #c8a97a;
-      --crema:       #e8d5b0;
-      --muted:       #7a6248;
-      --text:        #e0cba8;
-    }
+    --espresso: #1A0F0A;
+    --dark-roast: #2E1A0E;
+    --mid-roast: #4A2C1A;
+    --gold: #C4863A;
+    --crema: #F5E6D0;
+    --muted: #7A6A5A;
+    --text: rgba(245,230,208,0.88);
+  }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -38,25 +39,6 @@
       background: var(--espresso);
       z-index: 100;
     }
-    .nav-brand {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.75rem;
-      letter-spacing: 0.25em;
-      color: var(--gold);
-      text-transform: uppercase;
-      text-decoration: none;
-    }
-    .nav-links a {
-      font-family: 'Space Mono', monospace;
-      font-size: 0.65rem;
-      letter-spacing: 0.15em;
-      color: var(--muted);
-      text-decoration: none;
-      margin-left: 2rem;
-      text-transform: uppercase;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--gold); }
 
     /* ── HERO ── */
     .hero {
@@ -210,27 +192,28 @@
       letter-spacing: 0.15em;
       color: var(--muted);
     }
-    footer strong { color: var(--gold); }
-    footer a { color: var(--muted); text-decoration: none; }
-    footer a:hover { color: var(--gold); }
 
     @media (max-width: 600px) {
-      nav { padding: 1rem 1.2rem; }
       .hero-content { padding: 2rem 1.2rem 2.5rem; }
       article { padding: 2.5rem 1.2rem 4rem; }
       .conclusion { padding: 1.8rem 1.4rem; }
     }
-  </style>
+    .wit-box { border-left-color: var(--amber); }
+  .wit-box strong { color: var(--amber); }
+</style>
 </head>
 <body>
 
-  <nav>
-    <a class="nav-brand" href="https://thecaffeinecartel.co.za">The Caffeine Cartel</a>
-    <div class="nav-links">
-      <a href="https://thecaffeinecartel.co.za">Home</a>
-      <a href="https://www.facebook.com/profile.php?id=61576680840491" target="_blank">Facebook</a>
-    </div>
-  </nav>
+  <nav class="cc-nav">
+  <a class="nav-brand" href="/">
+    <span class="nav-brand-the">The</span>
+    <span class="nav-brand-name">Caffeine Cartel</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="https://www.facebook.com/profile.php?id=61576680840491" target="_blank" rel="noopener" class="nav-fb">Facebook</a></li>
+  </ul>
+</nav>
 
   <div class="hero">
     <img src="hero-coffee.png" alt="Coffee beans roasting in a drum" />
@@ -337,9 +320,24 @@
 
   </article>
 
-  <footer>
-    <strong>THE CAFFEINE CARTEL</strong> &nbsp;·&nbsp; <a href="https://thecaffeinecartel.co.za">thecaffeinecartel.co.za</a> &nbsp;·&nbsp; We know where your beans come from.
-  </footer>
+  <div class="cc-post-nav">
+  <a href="ready-or-not.html">← On Starting Things You're Not Ready For</a>
+  <a href="21km-trap.html">The 21.1KM Trap →</a>
+</div>
+
+<footer class="cc-footer">
+  <div class="footer-inner">
+    <a class="footer-brand" href="/">
+      <span class="footer-brand-the">The</span>
+      <span class="footer-brand-name">Caffeine Cartel</span>
+    </a>
+    <a href="https://www.facebook.com/profile.php?id=61576680840491" target="_blank" rel="noopener" class="footer-fb">Find us on Facebook →</a>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 The Caffeine Cartel · All rights reserved</span>
+    <span>Bean there, done that. · Kempton Park · South Africa</span>
+  </div>
+</footer>
 
 </body>
 </html>

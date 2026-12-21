@@ -4,64 +4,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Why Not. — The Caffeine Cartel</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Crimson+Pro:wght@300;400;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cartel.css">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   :root {
-    --espresso: #1a0f08;
-    --dark-roast: #2d1a0e;
-    --medium-roast: #6b3a1f;
-    --caramel: #c47a2b;
-    --cream: #f5ede0;
-    --steam: #d4c4a8;
+    --espresso: #1A0F0A;
+    --dark-roast: #2E1A0E;
+    --medium-roast: #7A6A5A;
+    --caramel: #C4863A;
+    --cream: #F5E6D0;
+    --steam: rgba(245,230,208,0.85);
   }
   body {
     background-color: var(--espresso);
     color: var(--cream);
-    font-family: 'Crimson Pro', Georgia, serif;
-    font-size: 19px;
+    font-family: 'Lora', Georgia, serif;
+    font-size: 17px;
     line-height: 1.8;
     min-height: 100vh;
   }
-  nav {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 1.5rem 3rem;
-    border-bottom: 1px solid rgba(196,122,43,0.2);
-    flex-wrap: wrap;
-    gap: 1rem;
-  }
-  .nav-brand {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 1.1rem;
-    color: var(--caramel);
-    font-style: italic;
-    text-decoration: none;
-  }
-  .nav-links { display: flex; gap: 2rem; list-style: none; }
-  .nav-links a {
-    color: var(--steam);
-    text-decoration: none;
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    transition: color 0.2s;
-  }
-  .nav-links a:hover { color: var(--caramel); }
-  .nav-social a {
-    color: var(--caramel);
-    text-decoration: none;
-    font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.1em;
-    border: 1px solid rgba(196,122,43,0.4);
-    padding: 0.4rem 1rem;
-    border-radius: 2px;
-    transition: all 0.2s;
-  }
-  .nav-social a:hover { background: var(--caramel); color: var(--espresso); }
   .post-hero {
     text-align: center;
     padding: 5rem 3rem 3rem;
@@ -78,7 +41,7 @@
     background: linear-gradient(to bottom, transparent, var(--caramel));
   }
   .post-tag {
-    font-family: 'DM Mono', monospace;
+    font-family: 'Space Mono', monospace;
     font-size: 10px;
     letter-spacing: 0.25em;
     text-transform: uppercase;
@@ -96,7 +59,7 @@
     margin-bottom: 1.5rem;
   }
   .post-meta {
-    font-family: 'DM Mono', monospace;
+    font-family: 'Space Mono', monospace;
     font-size: 10px;
     letter-spacing: 0.15em;
     color: var(--medium-roast);
@@ -173,7 +136,7 @@
   .author-info p { margin: 0; font-size: 0.85rem !important; color: var(--steam) !important; font-style: normal !important; }
   .author-info strong {
     display: block;
-    font-family: 'DM Mono', monospace;
+    font-family: 'Space Mono', monospace;
     font-size: 11px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -184,7 +147,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    font-family: 'DM Mono', monospace;
+    font-family: 'Space Mono', monospace;
     font-size: 11px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -200,7 +163,7 @@
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    font-family: 'DM Mono', monospace;
+    font-family: 'Space Mono', monospace;
     font-size: 11px;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -210,51 +173,27 @@
     transition: color 0.2s;
   }
   .back-link:hover { color: var(--caramel); }
-  footer {
-    padding: 2rem 3rem;
-    border-top: 1px solid rgba(196,122,43,0.1);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1rem;
-  }
-  footer p {
-    font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    color: var(--medium-roast);
-    text-transform: uppercase;
-  }
-  .footer-brand {
-    font-family: 'Playfair Display', serif;
-    font-size: 1rem;
-    color: var(--caramel);
-    font-style: italic;
-  }
   @keyframes fadeUp {
     from { opacity: 0; transform: translateY(20px); }
     to { opacity: 1; transform: translateY(0); }
   }
   @media (max-width: 700px) {
-    nav { padding: 1rem 1.5rem; }
-    .nav-links { display: none; }
     .post-hero { padding: 3rem 1.5rem 2rem; }
     article { padding: 0 1.5rem 4rem; }
-    footer { padding: 1.5rem; flex-direction: column; text-align: center; }
   }
 </style>
 </head>
 <body>
-  <nav>
-    <a href="/" class="nav-brand">The Caffeine Cartel</a>
-    <ul class="nav-links">
-      <li><a href="/">Home</a></li>
-    </ul>
-    <div class="nav-social">
-      <a href="https://www.facebook.com/profile.php?id=61576680840491" target="_blank">Follow on Facebook →</a>
-    </div>
-  </nav>
+  <nav class="cc-nav">
+  <a class="nav-brand" href="/">
+    <span class="nav-brand-the">The</span>
+    <span class="nav-brand-name">Caffeine Cartel</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="/">Home</a></li>
+    <li><a href="https://www.facebook.com/profile.php?id=61576680840491" target="_blank" rel="noopener" class="nav-fb">Facebook</a></li>
+  </ul>
+</nav>
 
   <div class="post-hero">
     <span class="post-tag">Life &amp; Reflection · First Post</span>
@@ -262,8 +201,8 @@
     <div class="post-meta"> · The Caffeine Cartel · April 2026</div>
     <div class="hero-divider">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <ellipse cx="12" cy="12" rx="9" ry="6" transform="rotate(-30 12 12)" stroke="#c47a2b" stroke-width="1.5"/>
-        <path d="M6 9 Q12 12 18 15" stroke="#c47a2b" stroke-width="1" stroke-linecap="round"/>
+        <ellipse cx="12" cy="12" rx="9" ry="6" transform="rotate(-30 12 12)" stroke="#C4863A" stroke-width="1.5"/>
+        <path d="M6 9 Q12 12 18 15" stroke="#C4863A" stroke-width="1" stroke-linecap="round"/>
       </svg>
     </div>
   </div>
@@ -285,7 +224,7 @@
 
     <div class="post-sign-off">
       <div class="author-block">
-        <div class="author-avatar">M</div>
+        <div class="author-avatar">CC</div>
         <div class="author-info">
           <strong>The Cartel</strong>
           <p>The Caffeine Cartel · Kempton Park, South Africa</p>
@@ -296,10 +235,23 @@
     </div>
   </article>
 
-  <footer>
-    <p>© 2025 The Caffeine Cartel · All rights reserved</p>
-    <span class="footer-brand">Bean there, done that.</span>
-    <p>Kempton Park · South Africa</p>
-  </footer>
+  <div class="cc-post-nav">
+  <a href="/">← All stories</a>
+  <a href="ready-or-not.html">On Starting Things You're Not Ready For →</a>
+</div>
+
+<footer class="cc-footer">
+  <div class="footer-inner">
+    <a class="footer-brand" href="/">
+      <span class="footer-brand-the">The</span>
+      <span class="footer-brand-name">Caffeine Cartel</span>
+    </a>
+    <a href="https://www.facebook.com/profile.php?id=61576680840491" target="_blank" rel="noopener" class="footer-fb">Find us on Facebook →</a>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 The Caffeine Cartel · All rights reserved</span>
+    <span>Bean there, done that. · Kempton Park · South Africa</span>
+  </div>
+</footer>
 </body>
 </html>
