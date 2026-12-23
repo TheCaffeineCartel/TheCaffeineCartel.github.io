@@ -15,6 +15,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Permanent+Marker&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="cartel.css">
+<script>
+  // Play the intro on a first visit or a refresh, not every time someone comes back from a post
+  try {
+    const nav = performance.getEntriesByType('navigation')[0];
+    const seen = sessionStorage.getItem('cc-intro') && !(nav && nav.type === 'reload');
+    if (!seen && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('anim');
+    sessionStorage.setItem('cc-intro', '1');
+  } catch {}
+</script>
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
   body { background: var(--blackout); color: var(--cream); font-family: var(--font-body); font-size: 16px; line-height: 1.65; }
@@ -106,6 +115,8 @@
     .memo .stamp-box { position: static; display: inline-block; margin-bottom: 1rem; font-size: 1.8rem; }
   }
 </style>
+<link rel="stylesheet" href="cartel-motion.css">
+<script src="cartel-motion.js" defer></script>
 </head>
 <body>
 
@@ -126,7 +137,7 @@
 <header class="hero">
   <div class="hero-copy">
     <p class="label">File CC-2027 · South Africa</p>
-    <h1>Bad coffee is a crime.<span class="r">Good thing we’re a cartel.</span></h1>
+    <h1><span class="w" style="--d:0.60s">Bad</span> <span class="w" style="--d:0.71s">coffee</span> <span class="w" style="--d:0.82s">is</span> <span class="w" style="--d:0.93s">a</span> <span class="w" style="--d:1.04s">crime.</span> <span class="r"><span class="w" style="--d:1.30s">Good</span> <span class="w" style="--d:1.39s">thing</span> <span class="w" style="--d:1.48s">we’re</span> <span class="w" style="--d:1.57s">a</span> <span class="w" style="--d:1.66s">cartel.</span></span></h1>
     <p class="hero-sub">Dark roasts for early risers, stubborn runners and anyone who has ever stared into an office urn and felt nothing. First shipments land in 2027<span class="ast">*</span></p>
     <p class="fine-print">*Pending paperwork. And beans. Mostly beans.</p>
     <div class="hero-ctas">
@@ -135,7 +146,7 @@
     </div>
   </div>
   <div class="hero-photo">
-    <img class="photo" src="hero-cartel.jpg" alt="A black espresso cup steaming on a dark steel counter, lit by a single hard flash, with spilled coffee grounds">
+    <div class="scene"><img class="photo" src="hero-cartel.jpg" alt="A black espresso cup steaming on a dark steel counter, lit by a single hard flash, with spilled coffee grounds"></div>
     <span class="exhibit">EXHIBIT A</span>
     <img class="stamp" src="brand/stamp-red.svg" alt="">
   </div>
@@ -148,7 +159,7 @@
 
 <div class="container">
   <section class="block" id="files">
-    <div class="sec-head"><h2>The Files</h2><span class="label">Declassified · 04 on record</span></div>
+    <div class="sec-head"><h2><span class="m-bar">The Files</span></h2><span class="label">Declassified · 04 on record</span></div>
     <a class="featured-card" href="21km-trap.html">
       <img src="runner-dawn.jpg" alt="A runner's shadow holding a steaming coffee on a Highveld dirt road at sunrise">
       <div class="featured-body">
@@ -175,14 +186,14 @@
     <div class="meta"><b>TO:</b> Anyone still drinking instant<br><b>FROM:</b> The Cartel<br><b>RE:</b> Your situation</div>
     <p>It has come to our attention that you are still drinking instant.</p>
     <p>This will be addressed.</p>
-    <p class="small">The Caffeine Cartel is a deeply petty syndicate with exactly one criminal enterprise: putting the office urn, the sad garage filter and the jar of brown dust out of business. We roast dark, we run early, and we don’t do half measures.</p>
+    <p class="small">The Caffeine Cartel is a deeply petty syndicate with exactly one criminal enterprise: putting the <span class="m-bar" style="--d:.5s">office urn</span>, the <span class="m-bar" style="--d:.8s">sad garage filter</span> and the <span class="m-bar" style="--d:1.1s">jar of brown dust</span> out of business. We roast dark, we run early, and we don’t do half measures.</p>
   </div>
 </div>
 
 <section class="recruit" id="recruiting">
   <div class="container">
     <div>
-      <h2>The Cartel is recruiting.</h2>
+      <h2>The Cartel is <span class="m-bar">recruiting.</span></h2>
       <p class="num">ASSOCIATES 0001 – 0100</p>
       <p>Every Associate gets a number. It goes on your first bag, and it’s yours for life. Low numbers are a flex. We don’t make the rules. Actually, we do.</p>
       <p class="fine"><span class="w">*</span>Applications close when the beans run out. The first batch is 6 kg. Do the maths.</p>

@@ -1,0 +1,75 @@
+/* ==========================================================
+   THE CAFFEINE CARTEL: homepage motion
+   The headline arrives redacted, then gets declassified.
+   html.anim is set by a one-line script in <head>, and only when the
+   visitor has not asked for reduced motion. Without it, everything is
+   simply visible.
+   ========================================================== */
+
+:root { --sweep: cubic-bezier(.77, 0, .18, 1); --settle: cubic-bezier(.16, 1, .3, 1); }
+
+/* ── Photo layers ───────────────────────────── */
+.hero-photo .scene { position: absolute; inset: 0; }
+.hero-photo .scene canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity .6s; }
+.hero-photo .scene canvas.on { opacity: 1; }
+
+/* ── Headline: redacted, then declassified ──── */
+.hero h1 .w { display: inline-block; position: relative; white-space: nowrap; }
+.anim .hero h1 .w { color: transparent; animation: m-ink 0s linear calc(var(--d) + .12s) forwards; }
+.anim .hero h1 .w::after {
+  content: ''; position: absolute; inset: -.02em -.03em .03em; background: var(--cream);
+  transform-origin: right; animation: m-unbar .6s var(--sweep) var(--d) forwards;
+}
+.anim .hero h1 .r .w::after { background: var(--red); }
+@keyframes m-ink { to { color: inherit; } }
+@keyframes m-unbar { to { transform: scaleX(0); } }
+
+.anim .hero .label, .anim .hero .hero-sub, .anim .hero .fine-print, .anim .hero .hero-ctas {
+  animation: m-rise .8s var(--settle) var(--d, .1s) backwards;
+}
+.anim .hero .hero-sub { --d: 1.5s; }
+.anim .hero .fine-print { --d: 1.62s; }
+.anim .hero .hero-ctas { --d: 1.74s; }
+@keyframes m-rise { from { opacity: 0; transform: translateY(18px); } }
+
+/* ── Photo: lights up, tag in, stamp down ───── */
+.anim .hero-photo .scene { animation: m-pull 3s var(--settle) calc(.2s - var(--skip, 0s)) backwards, m-jolt .28s linear calc(2.32s - var(--skip, 0s)); }
+.anim .hero-photo::before { content: ''; position: absolute; inset: 0; z-index: 1; background: var(--blackout); pointer-events: none; animation: m-lights 1.7s ease-out calc(.35s - var(--skip, 0s)) both; }
+.anim .hero-photo .exhibit { animation: m-tag .6s var(--sweep) calc(1.5s - var(--skip, 0s)) backwards; }
+.anim .hero-photo .stamp { animation: m-stamp .42s cubic-bezier(.5, 0, .9, .5) calc(2s - var(--skip, 0s)) backwards; }
+/* On phones the photo starts below the fold: hold its entrance until it is scrolled to */
+.anim .hero-photo.m-hold::before, .anim .hero-photo.m-hold > *  { animation-play-state: paused; }
+.hero-photo.m-go { --skip: .9s; }
+.hero-photo .exhibit, .hero-photo .stamp { z-index: 2; }
+@keyframes m-pull { from { transform: scale(1.12); } }
+@keyframes m-lights { from { opacity: 1; } to { opacity: 0; } }
+@keyframes m-tag { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes m-stamp {
+  0% { opacity: 0; transform: rotate(-26deg) scale(2.8); }
+  78% { opacity: 1; transform: rotate(-12deg) scale(.93); }
+  100% { opacity: .92; transform: rotate(-12deg) scale(1); }
+}
+@keyframes m-jolt {
+  0%, 100% { transform: none; }
+  25% { transform: translate(-4px, 3px) scale(1.01); }
+  60% { transform: translate(3px, -2px) scale(1.01); }
+}
+
+/* ── On scroll. cartel-motion.js adds .m-wait, then .m-in ── */
+.m-bar { position: relative; display: inline-block; }
+.m-bar::after { content: ''; position: absolute; inset: .06em -.06em; background: currentColor; transform: scaleX(0); transform-origin: right; transition: transform .75s var(--sweep) var(--d, 0s); }
+h2 .m-bar::after { inset: -.02em -.04em .03em; }
+.m-wait .m-bar::after, .m-bar.m-wait::after { transform: scaleX(1); }
+
+.m-up { transition: opacity .8s var(--settle) var(--d, 0s), transform .8s var(--settle) var(--d, 0s), border-color .2s; }
+.m-up.m-wait { opacity: 0; transform: translateY(36px); }
+
+.memo .stamp-box.m-wait { opacity: 0; }
+.memo .stamp-box.m-in { animation: m-box .4s cubic-bezier(.5, 0, .9, .5) .35s backwards; }
+@keyframes m-box {
+  0% { opacity: 0; transform: rotate(22deg) scale(2.6); }
+  78% { opacity: 1; transform: rotate(9deg) scale(.93); }
+}
+
+.id-card.m-deal { transition: transform 1s var(--settle), opacity .5s; }
+.id-card.m-deal.m-wait { opacity: 0; transform: translate(60px, 90px) rotate(14deg); }
