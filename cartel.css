@@ -102,9 +102,17 @@
 .redact { background: currentColor; color: inherit; padding: 0 0.15em; border-radius: 1px; }
 .marker { font-family: var(--font-marker); color: var(--red); }
 
-@media (max-width: 700px) {
+@media (max-width: 880px) {
   .cc-nav { flex-direction: column; padding: 0.9rem 1.2rem; gap: 0.8rem; text-align: center; }
   .cc-nav .nav-links { justify-content: center; flex-wrap: wrap; gap: 1rem; }
+}
+/* Phones: keep all five links on one row */
+@media (max-width: 480px) {
+  .cc-nav .nav-links { flex-wrap: nowrap; gap: 0.7rem; }
+  .cc-nav .nav-links a { font-size: 10px; letter-spacing: 0.06em; white-space: nowrap; }
+  .cc-nav .nav-links a.nav-fb, .cc-nav .nav-links a.nav-cta { padding: 0.4rem 0.6rem; }
+}
+@media (max-width: 700px) {
   .cc-footer { padding: 48px 24px; text-align: center; }
   .cc-footer .footer-inner { flex-direction: column; gap: 1.5rem; }
   .cc-footer .footer-brand img { margin: 0 auto; }
